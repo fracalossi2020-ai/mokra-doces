@@ -7,8 +7,8 @@
      Para cada botão abrir já com o texto do produto ("Oi Bru! ... brownie de Nutella"),
      preencha o número abaixo (só dígitos, com 55 + DDD). Ex.: '5531999999999'
      ------------------------------------------------------------ */
-  const WA_NUMERO = '553188550417'; // +55 31 8855-0417 (WhatsApp da Bruna)
-  const WA_LINK = 'https://wa.me/message/TH6AM64C2H5BJ1';
+  const WA_NUMERO = '5531989546284'; // +55 31 98954-6284 (WhatsApp de encomendas)
+  const WA_LINK = 'https://wa.me/5531989546284';
 
   /* Sempre abre no início do site: o navegador não restaura a última posição
      e um #endereço antigo (ex.: #faq) não puxa a página para baixo ao atualizar */
