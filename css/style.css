@@ -258,13 +258,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .car-brownies::before { content: ""; position: absolute; left: 50%; top: 46%; width: min(760px, 90vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(closest-side, rgba(234, 187, 131, .16), transparent); pointer-events: none; }
 .car-deco { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); pointer-events: none; }
-.car-deco .ico { position: absolute; width: 44px; height: 44px; color: var(--caramelo); opacity: .16; animation: flutua 11s ease-in-out infinite; }
+.car-deco .ico { position: absolute; width: 44px; height: 44px; color: var(--caramelo); opacity: .26; animation: flutua 11s ease-in-out infinite; }
 .car-deco .d1 { left: 2%;  top: 12%; }
 .car-deco .d2 { left: 5%;  top: 62%; width: 30px; height: 30px; animation-delay: -4s; animation-duration: 13s; }
-.car-deco .d3 { left: 8%; top: 34%; width: 24px; height: 24px; animation-delay: -7s; opacity: .12; }
+.car-deco .d3 { left: 8%; top: 34%; width: 24px; height: 24px; animation-delay: -7s; opacity: .2; }
 .car-deco .d4 { right: 3%; top: 18%; width: 36px; height: 36px; animation-delay: -2s; animation-duration: 12s; }
 .car-deco .d5 { right: 5%; top: 66%; animation-delay: -6s; animation-duration: 14s; }
-.car-deco .d6 { right: 8%; top: 40%; width: 24px; height: 24px; animation-delay: -9s; opacity: .12; }
+.car-deco .d6 { right: 8%; top: 40%; width: 24px; height: 24px; animation-delay: -9s; opacity: .2; }
 @keyframes flutua { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(12deg); } }
 @media (min-width: 1000px) {
   .s-brownies { overflow-x: clip; }
@@ -440,4 +440,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   /* CTA final */
   .cta { gap: 24px; }
   .cta-foto { width: 180px; border-width: 6px; }
+}
+
+/* ---------- Símbolos da marca no fundo, uma seção sim e outra não, cada uma com um movimento ---------- */
+.deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.sec > .wrap { position: relative; z-index: 1; }
+.deco .ico { position: absolute; left: var(--l, auto); right: var(--r, auto); top: var(--t, auto); width: var(--s); height: var(--s); animation-delay: var(--d, 0s); }
+/* Bolos: giram devagar, em bordô */
+.deco-gira .ico { color: var(--bordo, #A92937); opacity: .13; animation: gira 40s linear infinite; animation-delay: var(--d); }
+@keyframes gira { to { transform: rotate(360deg); } }
+/* Sobre: dois símbolos grandes saindo da borda, que "respiram" */
+.deco-respira .ico { color: var(--terracota); opacity: .1; animation: respira 14s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes respira { 0%, 100% { transform: scale(1) rotate(-6deg); } 50% { transform: scale(1.1) rotate(6deg); } }
+/* Chamada final: sobem como bolhas e somem */
+.deco-sobe .ico { top: auto; bottom: -50px; color: var(--caramelo); opacity: 0; animation: sobe 18s linear infinite; animation-delay: var(--d); }
+@keyframes sobe { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .28; } 75% { opacity: .2; } 100% { transform: translateY(-560px) rotate(140deg); opacity: 0; } }
+@media (max-width: 700px) {
+  .deco .pc { display: none; }
+  .deco-gira .ico { --s: 40px !important; }
+  .deco-respira .ico { opacity: .08; }
 }
