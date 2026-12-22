@@ -253,7 +253,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 5. Doces: carrossel com o card escolhido no centro ---------- */
 .carrossel-box { position: relative; }
-.car-brownies { display: none; }
 .car-brownies .carrossel { margin-top: 0; }
 .car-brownies .seta { border-color: rgba(252, 246, 237, .35); }
 .d-desc { margin: -6px 0 0; font-size: 14px; line-height: 1.4; opacity: .8; }
@@ -393,9 +392,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .letreiro { padding: 14px 0; margin-bottom: 22px; }
   .letreiro span { font-size: 20px; }
 
-  /* brownies: no celular vira carrossel igual ao dos docinhos */
-  .bento, .b-trio { display: none; }
-  .car-brownies { display: block; }
   .b-mais { margin-top: 16px; }
 
   /* pão de mel */
