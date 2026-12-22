@@ -104,56 +104,58 @@
     });
   });
 
-  /* Carrossel de doces: o card escolhido fica no centro, maior e mais alto; dá a volta sem fim */
-  const car = document.getElementById('carrossel');
-  const cards = [...car.querySelectorAll('.card-d')];
-  const avisoCar = document.getElementById('car-aviso');
-  const total = cards.length;
+  /* Carrosséis (docinhos e, no celular, brownies): o card escolhido fica no centro, maior e mais alto; dá a volta sem fim */
   const POS = { 0: { x: 0, y: '-12px', s: 1.06, o: 1, v: 0, z: 3 }, 1: { x: 0.84, y: '8px', s: 0.86, o: 1, v: 0.3, z: 2 }, 2: { x: 1.27, y: '16px', s: 0.7, o: 1, v: 0.6, z: 1 } };
-  const lado = new Array(total).fill(0);
-  let escolhido = 0;
-  const mostra = (i, avisa = true) => {
-    escolhido = (i + total) % total;
-    cards.forEach((card, k) => {
-      let d = (k - escolhido + total) % total;
-      if (d > total / 2) d -= total;
-      const p = (Math.abs(d) === 2 && total < 5 ? null : POS[Math.abs(d)]) || { x: 1.6, y: '16px', s: 0.6, o: 0, v: 1, z: 0 };
-      const salta = avisa && Math.abs(d - lado[k]) > total / 2; // passou de uma ponta à outra
-      lado[k] = d;
-      if (salta) card.classList.add('salto');
-      card.style.setProperty('--x', Math.sign(d) * p.x);
-      card.style.setProperty('--y', p.y);
-      card.style.setProperty('--s', p.s);
-      card.style.setProperty('--o', p.o);
-      card.style.setProperty('--v', p.v);
-      card.style.setProperty('--z', p.z);
-      if (salta) { void card.offsetWidth; card.classList.remove('salto'); }
-      card.classList.toggle('ativo', d === 0);
-      card.querySelector('a').tabIndex = d === 0 ? 0 : -1;
+  document.querySelectorAll('.carrossel-box').forEach(box => {
+    const car = box.querySelector('.carrossel');
+    const cards = [...car.querySelectorAll('.card-d')];
+    const avisoCar = box.querySelector('.car-aviso');
+    const total = cards.length;
+    const lado = new Array(total).fill(0);
+    let escolhido = 0;
+    const mostra = (i, avisa = true) => {
+      escolhido = (i + total) % total;
+      cards.forEach((card, k) => {
+        let d = (k - escolhido + total) % total;
+        if (d > total / 2) d -= total;
+        const p = (Math.abs(d) === 2 && total < 5 ? null : POS[Math.abs(d)]) || { x: 1.6, y: '16px', s: 0.6, o: 0, v: 1, z: 0 };
+        const salta = avisa && Math.abs(d - lado[k]) > total / 2; // passou de uma ponta à outra
+        lado[k] = d;
+        if (salta) card.classList.add('salto');
+        card.style.setProperty('--x', Math.sign(d) * p.x);
+        card.style.setProperty('--y', p.y);
+        card.style.setProperty('--s', p.s);
+        card.style.setProperty('--o', p.o);
+        card.style.setProperty('--v', p.v);
+        card.style.setProperty('--z', p.z);
+        if (salta) { void card.offsetWidth; card.classList.remove('salto'); }
+        card.classList.toggle('ativo', d === 0);
+        card.querySelector('a').tabIndex = d === 0 ? 0 : -1;
+      });
+      if (avisa && avisoCar) avisoCar.textContent = cards[escolhido].querySelector('h3').textContent;
+    };
+    box.querySelectorAll('.seta').forEach(b => b.addEventListener('click', () => mostra(escolhido + Number(b.dataset.dir))));
+    car.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); mostra(escolhido + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); mostra(escolhido - 1); }
     });
-    if (avisa) avisoCar.textContent = cards[escolhido].querySelector('h3').textContent;
-  };
-  document.querySelectorAll('.seta').forEach(b => b.addEventListener('click', () => mostra(escolhido + Number(b.dataset.dir))));
-  car.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); mostra(escolhido + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); mostra(escolhido - 1); }
+    /* Arrastar com o dedo ou o mouse; um clique num card do lado traz ele para o centro */
+    let inicioX = null, arrastou = false;
+    car.addEventListener('pointerdown', e => { inicioX = e.clientX; arrastou = false; });
+    addEventListener('pointerup', e => {
+      if (inicioX === null) return;
+      const dx = e.clientX - inicioX; inicioX = null;
+      if (Math.abs(dx) > 40) { arrastou = true; mostra(escolhido + (dx < 0 ? 1 : -1)); }
+    });
+    addEventListener('pointercancel', () => { inicioX = null; });
+    car.addEventListener('dragstart', e => e.preventDefault());
+    car.addEventListener('click', e => {
+      if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; return; }
+      const k = cards.indexOf(e.target.closest('.card-d'));
+      if (k >= 0 && k !== escolhido) mostra(k);
+    }, true);
+    mostra(0, false);
   });
-  /* Arrastar com o dedo ou o mouse; um clique num card do lado traz ele para o centro */
-  let inicioX = null, arrastou = false;
-  car.addEventListener('pointerdown', e => { inicioX = e.clientX; arrastou = false; });
-  addEventListener('pointerup', e => {
-    if (inicioX === null) return;
-    const dx = e.clientX - inicioX; inicioX = null;
-    if (Math.abs(dx) > 40) { arrastou = true; mostra(escolhido + (dx < 0 ? 1 : -1)); }
-  });
-  addEventListener('pointercancel', () => { inicioX = null; });
-  car.addEventListener('dragstart', e => e.preventDefault());
-  car.addEventListener('click', e => {
-    if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false; return; }
-    const k = cards.indexOf(e.target.closest('.card-d'));
-    if (k >= 0 && k !== escolhido) mostra(k);
-  }, true);
-  mostra(0, false);
 
   /* Ano no rodapé */
   document.getElementById('ano').textContent = new Date().getFullYear();
