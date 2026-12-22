@@ -253,7 +253,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 5. Doces: carrossel com o card escolhido no centro ---------- */
 .carrossel-box { position: relative; }
-.car-brownies .carrossel { margin-top: 0; }
+.car-brownies .carrossel { margin-top: 0; position: relative; z-index: 1; }
+/* Fundo do carrossel de brownies: brilho suave atrás do card e símbolos da marca flutuando devagar */
+.car-brownies::before { content: ""; position: absolute; left: 50%; top: 46%; width: min(760px, 90vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(234, 187, 131, .16), transparent); pointer-events: none; }
+.car-deco { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); pointer-events: none; }
+.car-deco .ico { position: absolute; width: 44px; height: 44px; color: var(--caramelo); opacity: .16; animation: flutua 11s ease-in-out infinite; }
+.car-deco .d1 { left: 2%;  top: 12%; }
+.car-deco .d2 { left: 5%;  top: 62%; width: 30px; height: 30px; animation-delay: -4s; animation-duration: 13s; }
+.car-deco .d3 { left: 8%; top: 34%; width: 24px; height: 24px; animation-delay: -7s; opacity: .12; }
+.car-deco .d4 { right: 3%; top: 18%; width: 36px; height: 36px; animation-delay: -2s; animation-duration: 12s; }
+.car-deco .d5 { right: 5%; top: 66%; animation-delay: -6s; animation-duration: 14s; }
+.car-deco .d6 { right: 8%; top: 40%; width: 24px; height: 24px; animation-delay: -9s; opacity: .12; }
+@keyframes flutua { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(12deg); } }
+@media (min-width: 1000px) {
+  .s-brownies { overflow-x: clip; }
+  .car-brownies .carrossel { --larg: clamp(340px, 26vw, 370px); overflow: visible; }
+}
+@media (max-width: 999px) { .car-deco { display: none; } }
 .car-brownies .seta { border-color: rgba(252, 246, 237, .35); }
 .d-desc { margin: -6px 0 0; font-size: 14px; line-height: 1.4; opacity: .8; }
 .carrossel { --larg: clamp(230px, 27vw, 320px); display: grid; justify-items: center; align-items: center; padding: 34px 0 44px; margin: -20px 0 0; overflow: hidden; overflow: clip; overflow-clip-margin: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--raio); }
